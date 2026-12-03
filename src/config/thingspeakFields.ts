@@ -16,6 +16,8 @@ export const THINGSPEAK_FIELDS = {
   speedMps: 'field4',
   /** Battery, % */
   batteryPct: 'field5',
+  /** Container limit switch: 0 = closed, any other number = open */
+  containerOpen: 'field7',
 } as const
 
 export const THINGSPEAK_API_URL = 'https://api.thingspeak.com'

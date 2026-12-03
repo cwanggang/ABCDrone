@@ -9,6 +9,8 @@ export interface TelemetryPoint {
   lng: number | null
   speedMps: number | null
   batteryPct: number | null
+  /** Sample container lid: true = open, false = closed (limit switch). */
+  containerOpen: boolean | null
 }
 
 /** A window of history ending "now". */

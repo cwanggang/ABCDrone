@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseFeedResponse, parseNumericField } from './thingspeakSchema'
+import { parseFeedResponse, parseNumericField, parseSwitchField } from './thingspeakSchema'
 
 /** Trimmed copy of a real `/channels/<id>/feeds.json` response. */
 const SAMPLE_RESPONSE = {
@@ -13,6 +13,7 @@ const SAMPLE_RESPONSE = {
       field3: '-78.9378',
       field4: '12.3',
       field5: '88',
+      field7: '0',
     },
     {
       created_at: '2026-10-27T14:03:15Z',
@@ -40,6 +41,20 @@ describe('parseNumericField', () => {
   })
 })
 
+describe('parseSwitchField', () => {
+  it('reads 0 as closed and any other number as open', () => {
+    expect(parseSwitchField('0')).toBe(false)
+    expect(parseSwitchField('1')).toBe(true)
+    expect(parseSwitchField('2')).toBe(true)
+  })
+
+  it('is null when the field is missing or not a number', () => {
+    expect(parseSwitchField(null)).toBeNull()
+    expect(parseSwitchField('')).toBeNull()
+    expect(parseSwitchField('open')).toBeNull()
+  })
+})
+
 describe('parseFeedResponse', () => {
   it('maps fields to a TelemetryPoint, oldest first', () => {
     const points = parseFeedResponse(SAMPLE_RESPONSE, '1234567')
@@ -52,6 +67,7 @@ describe('parseFeedResponse', () => {
       lng: -78.9378,
       speedMps: 12.3,
       batteryPct: 88,
+      containerOpen: false,
     })
   })
 
@@ -68,6 +84,7 @@ describe('parseFeedResponse', () => {
       lng: null,
       speedMps: null,
       batteryPct: 50,
+      containerOpen: null,
     })
   })
 

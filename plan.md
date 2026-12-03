@@ -4,7 +4,7 @@ This file tracks the flow of the project: what each phase covers, what is done,
 and what is still to do. **Keep it up to date as work happens.** Tick items off
 when they are finished, and add new items or decisions as they come up.
 
-_Last updated: 2026-12-02 (live test: sample temperature now read from ThingSpeak field6 to match the firmware)_
+_Last updated: 2026-12-03 (container open/closed from ThingSpeak field7 replaces the Speed card on drone detail)_
 
 ## Goal
 
@@ -92,6 +92,7 @@ bypass only works in `npm run dev`). Full steps are in the README under
 Work is on the `thingspeak` branch.
 
 - [x] `src/config/thingspeakFields.ts`: field6 temp °C ("Temperature 2"; moved from field1 on 2026-12-02 to match the firmware, field1 now unused), field2 lat, field3 lng, field4 speed m/s, field5 battery %, clearly marked as the hardware contract
+- [x] 2026-12-03: field7 = container limit switch (0 closed, non-zero open) → `containerOpen`; drone detail shows a Container card instead of Speed. Speed (field4) is still read because `deriveStatus` uses it for in-flight
 - [x] Zod schema for ThingSpeak feed responses (`thingspeak/thingspeakSchema.ts`): string fields → numbers, missing/garbage → null, `0,0` → no GPS fix, entries without a valid timestamp skipped, `-1` body → "channel not found or bad read key" error
 - [x] `ThingSpeakTelemetryProvider`: `getLatest` (`/feeds.json?results=1`), `getHistory` (`/feeds.json?minutes=`), per-channel read keys from `VITE_THINGSPEAK_READ_KEYS` (Zod-validated JSON map in `env.ts`), 10 s request timeout, readable errors
   - Decision: use `/feeds.json?results=1` instead of `/feeds/last.json`, because `last.json` answers `-1` for both an empty channel and a wrong key

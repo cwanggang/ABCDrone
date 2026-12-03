@@ -1,12 +1,13 @@
 import type { ReactNode } from 'react'
-import { BatteryMedium, Clock, Gauge, MapPin, Thermometer, type LucideIcon } from 'lucide-react'
+import { BatteryMedium, Clock, MapPin, Package, Thermometer, type LucideIcon } from 'lucide-react'
 import { StaleIndicator } from '@/components/StaleIndicator'
 import { TimeAgo } from '@/components/TimeAgo'
 import { Card, CardContent } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
+import { ContainerReading } from '@/features/drones/ContainerReading'
 import { TemperatureReading } from '@/features/drones/TemperatureReading'
 import type { DroneTelemetry } from '@/features/telemetry/droneTelemetry'
-import { formatBattery, formatCoordinate, formatSpeed } from '@/lib/format'
+import { formatBattery, formatCoordinate } from '@/lib/format'
 
 const GRID = 'grid grid-cols-2 gap-4 lg:grid-cols-5'
 
@@ -14,8 +15,8 @@ export function DroneStatCards({ telemetry }: { telemetry: DroneTelemetry }) {
   const { latest, temperatureAlert, isStale } = telemetry
   return (
     <div className={GRID}>
-      <StatCard label="Speed" icon={Gauge}>
-        {formatSpeed(latest?.speedMps ?? null)}
+      <StatCard label="Container" icon={Package}>
+        <ContainerReading open={latest?.containerOpen ?? null} />
       </StatCard>
       <StatCard label="Temperature" icon={Thermometer} alert={temperatureAlert !== null}>
         <TemperatureReading temperatureC={latest?.temperatureC ?? null} alert={temperatureAlert} />
