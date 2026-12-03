@@ -13,6 +13,7 @@ function point(secondsAgo: number, speedMps: number | null): TelemetryPoint {
     lng: -78.9,
     speedMps,
     batteryPct: 90,
+    containerOpen: false,
   }
 }
 

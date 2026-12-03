@@ -1,11 +1,10 @@
-const MPS_TO_MPH = 2.236936
-
 export function formatTemperature(c: number | null): string {
   return c === null ? '—' : `${c.toFixed(1)} °C`
 }
 
-export function formatSpeed(mps: number | null): string {
-  return mps === null ? '—' : `${mps.toFixed(1)} m/s (${(mps * MPS_TO_MPH).toFixed(0)} mph)`
+export function formatContainer(open: boolean | null): string {
+  if (open === null) return '—'
+  return open ? 'Open' : 'Closed'
 }
 
 export function formatBattery(pct: number | null): string {

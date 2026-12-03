@@ -38,6 +38,7 @@ export function simulateDrone(spec: MockDroneSpec, t: number): TelemetryPoint {
   let position = home
   let speedMps = Math.abs(noise(seed + 1, k)) * 0.2 // GPS jitter while parked
   let batteryPct = 98 + noise(seed + 2, k)
+  let containerOpen = false
 
   if (spec.flight) {
     const { destination, groundTimeMs, pickupTimeMs, phaseOffsetMs } = spec.flight
@@ -57,6 +58,9 @@ export function simulateDrone(spec: MockDroneSpec, t: number): TelemetryPoint {
         speedMps = flyingSpeed
       } else if (f < legMs + pickupTimeMs) {
         position = destination // landed at the patient's home
+        // Lid is open for the middle of the pickup, while the sample goes in.
+        const p = (f - legMs) / pickupTimeMs
+        containerOpen = p > 0.25 && p < 0.75
       } else {
         position = interpolate(destination, home, (f - legMs - pickupTimeMs) / legMs)
         speedMps = flyingSpeed
@@ -71,6 +75,7 @@ export function simulateDrone(spec: MockDroneSpec, t: number): TelemetryPoint {
     lng: position.lng,
     speedMps,
     batteryPct: Math.max(0, Math.min(100, batteryPct)),
+    containerOpen,
   }
 }
 

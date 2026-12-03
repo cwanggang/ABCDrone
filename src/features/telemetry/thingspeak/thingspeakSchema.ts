@@ -15,6 +15,15 @@ export function parseNumericField(value: unknown): number | null {
 }
 
 /**
+ * The container's limit switch reads 0 when the lid is closed. Any other
+ * number counts as open, so the firmware can send 1 (or anything non-zero).
+ */
+export function parseSwitchField(value: unknown): boolean | null {
+  const n = parseNumericField(value)
+  return n === null ? null : n !== 0
+}
+
+/**
  * GPS modules report 0,0 (or nothing) before they have a fix. That spot is in
  * the Atlantic, never a real drone position, so treat it as "no position".
  */
@@ -45,6 +54,7 @@ export const FeedEntrySchema = z
     ...parsePosition(raw[THINGSPEAK_FIELDS.lat], raw[THINGSPEAK_FIELDS.lng]),
     speedMps: parseNumericField(raw[THINGSPEAK_FIELDS.speedMps]),
     batteryPct: parseNumericField(raw[THINGSPEAK_FIELDS.batteryPct]),
+    containerOpen: parseSwitchField(raw[THINGSPEAK_FIELDS.containerOpen]),
   }))
 
 /**
