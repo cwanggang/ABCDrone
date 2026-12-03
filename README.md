@@ -170,15 +170,15 @@ including the mock data, follows.
 ## ThingSpeak field mapping
 
 This is a contract with the hardware team: the firmware must write these fields.
-It lives in `src/config/thingspeakFields.ts`. Fields 6–8 are free for future sensors.
+It lives in `src/config/thingspeakFields.ts`. Temperature is in `field6` ("Temperature 2") to match the firmware; `field1`, `field7` and `field8` are unused.
 
 | ThingSpeak field | Meaning            | Unit            |
 | ---------------- | ------------------ | --------------- |
-| `field1`         | Sample temperature | °C              |
 | `field2`         | Latitude           | decimal degrees |
 | `field3`         | Longitude          | decimal degrees |
 | `field4`         | Ground speed       | m/s             |
 | `field5`         | Battery            | %               |
+| `field6`         | Sample temperature | °C              |
 
 ThingSpeak's free tier allows one update every 15 s per channel and at most 4
 channels, so plan on one channel per drone and at most four drones.

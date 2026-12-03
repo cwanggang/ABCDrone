@@ -20,7 +20,7 @@ function makeProvider(fetchImpl: typeof fetch, readKeys: Record<string, string> 
   })
 }
 
-const entry = (created_at: string, temp: string) => ({ created_at, field1: temp })
+const entry = (created_at: string, temp: string) => ({ created_at, field6: temp })
 
 describe('ThingSpeakTelemetryProvider', () => {
   it('lists the static drones when Supabase is not configured', async () => {

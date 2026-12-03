@@ -6,8 +6,8 @@
  * file (and the table in the README) to match; nothing else should need to.
  */
 export const THINGSPEAK_FIELDS = {
-  /** Sample temperature, °C */
-  temperatureC: 'field1',
+  /** Sample temperature, °C ("Temperature 2" on the channel). field1 is unused. */
+  temperatureC: 'field6',
   /** Latitude, decimal degrees */
   lat: 'field2',
   /** Longitude, decimal degrees */

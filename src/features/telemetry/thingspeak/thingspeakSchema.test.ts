@@ -8,7 +8,7 @@ const SAMPLE_RESPONSE = {
     {
       created_at: '2026-10-27T14:03:30Z',
       entry_id: 42,
-      field1: '4.75',
+      field6: '4.75',
       field2: '36.0074',
       field3: '-78.9378',
       field4: '12.3',
@@ -17,7 +17,7 @@ const SAMPLE_RESPONSE = {
     {
       created_at: '2026-10-27T14:03:15Z',
       entry_id: 41,
-      field1: '4.80',
+      field6: '4.80',
       field2: '36.0070',
       field3: '-78.9370',
       field4: '11.9',
@@ -58,7 +58,7 @@ describe('parseFeedResponse', () => {
   it('allows missing and garbage fields, keeping the rest', () => {
     const [point] = parseFeedResponse(
       {
-        feeds: [{ created_at: '2026-10-27T14:03:30Z', field1: 'oops', field2: null, field5: '50' }],
+        feeds: [{ created_at: '2026-10-27T14:03:30Z', field6: 'oops', field2: null, field5: '50' }],
       },
       '1',
     )
@@ -90,10 +90,10 @@ describe('parseFeedResponse', () => {
     const points = parseFeedResponse(
       {
         feeds: [
-          { field1: '5' },
-          { created_at: 'yesterday', field1: '5' },
+          { field6: '5' },
+          { created_at: 'yesterday', field6: '5' },
           'not an object',
-          { created_at: '2026-10-27T10:03:30-04:00', field1: '6' },
+          { created_at: '2026-10-27T10:03:30-04:00', field6: '6' },
         ],
       },
       '1',
